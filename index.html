@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>طلعت حرب - أسطورة الاقتصاد المصري</title>
+        <link rel="icon" href="Screenshot 2025-10-19 144513.png" type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #0c2461, #1e3799, #4a69bd);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            text-align: center;
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50% }
+            50% { background-position: 100% 50% }
+            100% { background-position: 0% 50% }
+        }
+
+        .school-info {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 3px solid #f1c40f;
+            animation: glow 2s infinite alternate;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        .school-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shine 3s infinite;
+        }
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        @keyframes glow {
+            from { 
+                box-shadow: 0 0 20px #f1c40f, 0 0 30px #f39c12;
+                transform: scale(1);
+            }
+            to { 
+                box-shadow: 0 0 30px #f1c40f, 0 0 50px #f39c12;
+                transform: scale(1.02);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.95), rgba(52, 73, 94, 0.95));
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px auto;
+            max-width: 900px;
+            transform: perspective(500px) rotateX(5deg);
+            transition: all 0.5s;
+            border: 2px solid #3498db;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .header::after {
+            content: '⚡';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 4em;
+            opacity: 0.1;
+            animation: spin 10s linear infinite;
+        }
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .content {
+            background: rgba(255,255,255,0.95);
+            color: #2c3e50;
+            padding: 40px;
+            border-radius: 25px;
+            margin: 30px auto;
+            max-width: 1100px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+            transform-style: preserve-3d;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero-section {
+            position: relative;
+            height: 500px;
+            background: linear-gradient(45deg, #2c3e50, #34495e, #16a085);
+            border-radius: 20px;
+            margin: 30px 0;
+            overflow: hidden;
+            border: 3px solid #f1c40f;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .talat-harb-image {
+            width: 300px;
+            height: 400px;
+            background: linear-gradient(135deg, #8e44ad, #9b59b6);
+            border: 5px solid #f1c40f;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: all 0.5s;
+            position: relative;
+            overflow: hidden;
+            animation: floatImage 6s ease-in-out infinite;
+        }
+        @keyframes floatImage {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        .talat-harb-image::before {
+            content: '🖼️ صورة طلعت حرب';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5em;
+            text-align: center;
+        }
+
+        .talat-harb-image::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: rotate(45deg);
+            animation: shineEffect 3s infinite;
+        }
+        @keyframes shineEffect {
+            0% { transform: rotate(45deg) translate(-50%, -50%); }
+            100% { transform: rotate(45deg) translate(50%, 50%); }
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            transition: all 0.4s;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        .info-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            border-color: #f1c40f;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #f1c40f, #e74c3c, #f1c40f);
+        }
+
+        .floating-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .image-card {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            height: 180px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #f1c40f;
+            font-size: 1.2em;
+        }
+        .image-card:hover {
+            transform: scale(1.1) rotate(2deg);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            z-index: 10;
+        }
+
+        .achievements {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .achievement-item {
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            transition: all 0.4s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .achievement-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .counter {
+            font-size: 3em;
+            font-weight: bold;
+            color: #f1c40f;
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .floating-text {
+            position: absolute;
+            font-size: 4em;
+            font-weight: bold;
+            color: rgba(255,255,255,0.15);
+            animation: float 25s infinite linear;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateX(-200px) rotate(0deg); }
+            100% { transform: translateX(1500px) rotate(360deg); }
+        }
+
+        .timeline {
+            background: linear-gradient(135deg, #16a085, #1abc9c);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 40px 0;
+            border: 3px solid #f1c40f;
+        }
+
+        .timeline-item {
+            background: rgba(255,255,255,0.1);
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #f1c40f;
+        }
+
+        .gold-text {
+            color: #f1c40f;
+            font-weight: bold;
+            font-size: 1.3em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .photo-frame {
+            position: relative;
+            display: inline-block;
+            margin: 20px;
+        }
+
+        .photo-frame::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, #f1c40f, #e74c3c, #f1c40f);
+            border-radius: 25px;
+            z-index: -1;
+            animation: rotateFrame 4s linear infinite;
+        }
+        @keyframes rotateFrame {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- الألعاب النارية -->
+    <div class="fireworks" id="fireworks"></div>
+
+    <div class="school-info pulse">
+        <h2 style="font-size: 2em; margin-bottom: 10px;">🎓 إدارة شرق طنطا التعليمية</h2>
+        <h3 style="font-size: 1.5em; color: #f1c40f;">مدرسة محمد فريد 🏫</h3>
+    </div>
+
+    <div class="header" id="mainHeader">
+        <h1 style="font-size: 3em; margin-bottom: 15px;">طلعت حرب - أسطورة الاقتصاد المصري 🇪🇬</h1>
+        <p style="font-size: 1.3em; color: #f1c40f;">رائد النهضة الاقتصادية ومؤسس الصناعة الوطنية</p>
+    </div>
+
+    <div class="content">
+        <!-- صورة طلعت حرب -->
+        <div class="hero-section" id="hero">
+            <div class="photo-frame">
+                <div class="talat-harb-image" id="talatPhoto" onclick="replaceWithRealImage()">
+                    <!-- الصورة ستضاف بالجافاسكريبت -->
+                </div>
+            </div>
+            <!-- النصوص العائمة -->
+        </div>
+
+        <!-- المعلومات الأساسية -->
+        <div class="info-cards">
+            <div class="info-card" onclick="showFireworks()">
+                <h3>📅 الميلاد والوفاة</h3>
+                <div class="counter">١٨٦٧ - ١٩٤١</div>
+                <p>عاش 74 عاماً من العطاء</p>
+            </div>
+            
+            <div class="info-card" onclick="showFireworks()">
+                <h3>🎯 مكان الميلاد</h3>
+                <div class="counter">القاهرة 🇪🇬</div>
+                <p>حي الجمالية</p>
+            </div>
+            
+            <div class="info-card" onclick="showFireworks()">
+                <h3>💼 المؤهل العلمي</h3>
+                <div class="counter">محامي ⚖️</div>
+                <p>مدرسة الحقوق الخديوية</p>
+            </div>
+        </div>
+
+        <!-- الخط الزمني -->
+        <div class="timeline">
+            <h2 style="color: white; margin-bottom: 20px; font-size: 2em;">📜 السيرة الذاتية</h2>
+            
+            <div class="timeline-item">
+                <h3>🎂 الميلاد</h3>
+                <p class="gold-text">25 نوفمبر 1867</p>
+                <p>ولد في حي الجمالية بالقاهرة</p>
+            </div>
+            
+            <div class="timeline-item">
+                <h3>🎓 التخرج</h3>
+                <p class="gold-text">1889</p>
+                <p>تخرج من مدرسة الحقوق وعمل محامياً</p>
+            </div>
+            
+            <div class="timeline-item">
+                <h3>🏦 بنك مصر</h3>
+                <p class="gold-text">1920</p>
+                <p>أسس بنك مصر برأس مال 80 ألف جنيه</p>
+            </div>
+            
+            <div class="timeline-item">
+                <h3>💔 الوفاة</h3>
+                <p class="gold-text">13 أغسطس 1941</p>
+                <p>توفي عن عمر 74 عاماً بعد مسيرة حافلة</p>
+            </div>
+        </div>
+
+        <h2 style="color: #2c3e50; font-size: 2.5em; margin: 30px 0;">إنجازات خالدة في تاريخ مصر 🏆</h2>
+        
+        <div class="floating-images">
+            <div class="image-card" onclick="zoomImage(this)">🏦 بنك مصر<br>(1920)</div>
+            <div class="image-card" onclick="zoomImage(this)">👔 مصر للغزل والنسيج<br>(1927)</div>
+            <div class="image-card" onclick="zoomImage(this)">✈️ مصر للطيران<br>(1932)</div>
+            <div class="image-card" onclick="zoomImage(this)">📰 مصر للصحافة<br>(جريدة المصري)</div>
+            <div class="image-card" onclick="zoomImage(this)">🎬 مصر للسينما<br>(ستوديو مصر)</div>
+            <div class="image-card" onclick="zoomImage(this)">🚢 مصر للملاحة<br>(1934)</div>
+        </div>
+
+        <div class="achievements">
+            <div class="achievement-item" onmouseover="startCounter(this)">
+                <h3>🏢 شركات مؤسسة</h3>
+                <div class="counter" data-target="26">0</div>
+                <p>شركة في مختلف المجالات</p>
+            </div>
+            <div class="achievement-item" onmouseover="startCounter(this)">
+                <h3>💵 رأس المال</h3>
+                <div class="counter" data-target="120">0</div>
+                <p>مليون جنيه استثمارات</p>
+            </div>
+            <div class="achievement-item" onmouseover="startCounter(this)">
+                <h3>👥 فرص عمل</h3>
+                <div class="counter" data-target="75000">0</div>
+                <p>فرصة عمل للمصريين</p>
+            </div>
+        </div>
+
+        <div style="margin-top: 40px; padding: 30px; background: linear-gradient(135deg, #e74c3c, #c0392b); border-radius: 20px; color: white;">
+            <h2 style="font-size: 2em; margin-bottom: 20px;">🗣️ أشهر مقولاته</h2>
+            <p style="font-size: 1.4em; font-style: italic;">"الأمة التي لا تعمل ولا تنتج لا تحترم"</p>
+            <p style="font-size: 1.4em; font-style: italic; margin-top: 15px;">"إن تربية رجل أعمال واحدة أصعب من تربية مائة موظف"</p>
+        </div>
+    </div>
+
+    <script>
+        // إنشاء النصوص العائمة
+        function createFloatingTexts() {
+            const hero = document.getElementById('hero');
+            const texts = ['طلعت حرب', 'بنك مصر', 'الاقتصاد', 'النهضة', 'مصر', 'التصنيع', 'الاستقلال', 'الوطنية'];
+            
+            texts.forEach((text, index) => {
+                const floatingText = document.createElement('div');
+                floatingText.className = 'floating-text';
+                floatingText.textContent = text;
+                floatingText.style.top = Math.random() * 400 + 'px';
+                floatingText.style.animationDelay = (index * 2) + 's';
+                floatingText.style.fontSize = (Math.random() * 3 + 2) + 'em';
+                hero.appendChild(floatingText);
+            });
+        }
+
+        // استبدال الصورة الوهمية بصورة حقيقية
+        function replaceWithRealImage() {
+            const photoDiv = document.getElementById('talatPhoto');
+            
+            // رابط صورة طلعت حرب من الإنترنت
+            const imageUrl = '2.png';
+            
+            // إنشاء عنصر الصورة
+            const img = document.createElement('img');
+            img.src = imageUrl;
+            img.alt = 'طلعت حرب';
+            img.style.cssText = `
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 15px;
+                transition: all 0.5s;
+            `;
+            
+            // تفريغ المحتوى وإضافة الصورة
+            photoDiv.innerHTML = '';
+            photoDiv.appendChild(img);
+            photoDiv.style.background = 'transparent';
+            photoDiv.style.border = '5px solid #f1c40f';
+            photoDiv.style.boxShadow = '0 25px 50px rgba(0,0,0,0.8)';
+            
+            // تأثير ظهور الصورة
+            img.style.opacity = '0';
+            setTimeout(() => {
+                img.style.opacity = '1';
+                img.style.transform = 'scale(1.1)';
+            }, 100);
+            
+            setTimeout(() => {
+                img.style.transform = 'scale(1)';
+            }, 600);
+            
+            // إظهار الألعاب النارية
+            showFireworks();
+            
+            // منع النقر مرة أخرى
+            photoDiv.onclick = null;
+        }
+
+        // تأثير العدادات
+        function startCounter(element) {
+            const counter = element.querySelector('.counter');
+            if (counter.getAttribute('data-animated') === 'true') return;
+            
+            counter.setAttribute('data-animated', 'true');
+            const target = parseInt(counter.getAttribute('data-target'));
+            let current = 0;
+            const increment = target / 30;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                counter.textContent = Math.floor(current).toLocaleString();
+            }, 50);
+        }
+
+        // تأثير تكبير الصور
+        function zoomImage(element) {
+            element.style.transform = 'scale(1.3) rotate(5deg)';
+            element.style.zIndex = '1000';
+            element.style.background = 'linear-gradient(135deg, #f1c40f, #e74c3c)';
+            element.style.boxShadow = '0 0 50px gold';
+            element.style.color = '#2c3e50';
+            
+            setTimeout(() => {
+                element.style.transform = 'scale(1) rotate(0deg)';
+                element.style.zIndex = '1';
+                element.style.background = 'linear-gradient(135deg, #3498db, #2980b9)';
+                element.style.boxShadow = 'none';
+                element.style.color = 'white';
+            }, 1500);
+        }
+
+        // الألعاب النارية
+        function showFireworks() {
+            const fireworks = document.getElementById('fireworks');
+            fireworks.innerHTML = '';
+            
+            for (let i = 0; i < 50; i++) {
+                const firework = document.createElement('div');
+                firework.style.cssText = `
+                    position: absolute;
+                    width: 6px;
+                    height: 6px;
+                    background: ${getRandomColor()};
+                    border-radius: 50%;
+                    top: 50%;
+                    left: 50%;
+                    animation: explode 1s ease-out forwards;
+                    box-shadow: 0 0 10px white;
+                `;
+                
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 100 + Math.random() * 200;
+                
+                const keyframes = `
+                    @keyframes explode {
+                        0% {
+                            transform: translate(0, 0);
+                            opacity: 1;
+                        }
+                        100% {
+                            transform: translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                
+                const style = document.createElement('style');
+                style.textContent = keyframes;
+                document.head.appendChild(style);
+                
+                fireworks.appendChild(firework);
+                
+                setTimeout(() => {
+                    firework.remove();
+                    style.remove();
+                }, 1000);
+            }
+        }
+
+        function getRandomColor() {
+            const colors = ['#f1c40f', '#e74c3c', '#3498db', '#2ecc71', '#9b59b6', '#1abc9c'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        // تأثير اهتزاز الهيدر
+        function shakeHeader() {
+            const header = document.getElementById('mainHeader');
+            header.style.animation = 'shake 0.8s';
+            setTimeout(() => {
+                header.style.animation = '';
+            }, 800);
+        }
+
+        // تأثيرات عند التمرير
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * -0.3;
+            document.body.style.backgroundPosition = `0% ${rate}px`;
+        });
+
+        // كلمة عشوائية متحركة
+        function createRandomWord() {
+            const words = ['عبقري', 'مبدع', 'رائد', 'أسطورة', 'قائد', 'مفكر', 'وطني', 'عظيم'];
+            const randomWord = words[Math.floor(Math.random() * words.length)];
+            
+            const wordElement = document.createElement('div');
+            wordElement.textContent = randomWord;
+            wordElement.style.cssText = `
+                position: fixed;
+                top: ${Math.random() * 100}vh;
+                left: ${Math.random() * 100}vw;
+                font-size: ${Math.random() * 4 + 2}em;
+                color: rgba(255,255,255,0.08);
+                pointer-events: none;
+                z-index: -1;
+                animation: floatWord 15s linear forwards;
+                font-weight: bold;
+            `;
+            
+            document.body.appendChild(wordElement);
+            
+            setTimeout(() => {
+                wordElement.remove();
+            }, 15000);
+        }
+
+        // تهيئة كل التأثيرات
+        document.addEventListener('DOMContentLoaded', () => {
+            createFloatingTexts();
+            
+            // اهتزاز الهيدر كل 8 ثواني
+            setInterval(shakeHeader, 8000);
+            
+            // كلمات عشوائية
+            setInterval(createRandomWord, 1500);
+            
+            // تأثير الكتابة على العنوان
+            const header = document.getElementById('mainHeader').querySelector('h1');
+            const originalText = header.textContent;
+            header.textContent = '';
+            
+            let i = 0;
+            const typeWriter = setInterval(() => {
+                if (i < originalText.length) {
+                    header.textContent += originalText.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(typeWriter);
+                }
+            }, 80);
+        });
+
+        // إضافة keyframes للاهتزاز
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: perspective(500px) rotateX(5deg) translateX(0) rotate(0deg); }
+                25% { transform: perspective(500px) rotateX(5deg) translateX(-15px) rotate(-1deg); }
+                50% { transform: perspective(500px) rotateX(5deg) translateX(0) rotate(0deg); }
+                75% { transform: perspective(500px) rotateX(5deg) translateX(15px) rotate(1deg); }
+            }
+            @keyframes floatWord {
+                0% { transform: translateY(100px) rotate(0deg) scale(0.5); opacity: 0; }
+                10% { opacity: 0.1; transform: scale(1); }
+                90% { opacity: 0.1; }
+                100% { transform: translateY(-1000px) rotate(360deg) scale(1.5); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+<foote>Yousef El-Mekawy......تم بواسطة  </footer>
+</html>
